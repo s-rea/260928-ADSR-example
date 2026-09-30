@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang = "en">
+<meta charset="UTF-8">
+<title> ADSR Works</title>
+</head>
+<body>
+
+    <button> Play </button>
+
+    <Script>
+        function playNote(someContext, frequency, duration)
+        {
+            const osc1 = new OscillatorNode(someContext);
+            const osc2 = new OscillatorNode(someContext);
+            const gain = new GainNode(someContext);
+
+            osc1.frequency.value = frequency;
+            osc2.frequency.value = frequency*2.01;
+            osc1.type = "triangle"
+            osc2.type = "triangle"
+            gain.gain.value = 0;
+
+            osc1.connect(gain).connect(someContext.dastination);
+            osc2.connect(gain).connect(someContext.destination);
+
+            let now = someContext.currentTime;
+
+            gain.gain.linearRampToValueAtTime(0.3, now +0.01); //attack
+            gain.gain.linearRameToValueAtTime(0.1, now +0.01+0.07) //decay
+            gain.gain.linearRameToValueAtTime(0.3, now +0.01+0.07+0.9) //sustain
+            gain.gain.linearRampToValueAtTime(0, now + duration); //release
+
+            osc1.start();
+            osc1.stop(now+duration);
+
+            osc2.start();
+            osc2.stop(now+duration);
+        }
+
+        const myCtx = new AudioContext();
+        let freq = 98
+
+        document.querySelector("button").oneclick = () => playNote(myCtx, freq, 2);
+    </Script>
+
+</body>
+</html>
