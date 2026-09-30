@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang = "en">
+<meta charset="UTF-8">
+<title>ADSR_Works</title>
+</head>
+<body>
+
+    <button id="Play1">Start</button>
+    <button id="Play2">Start</button>
+    <button id="Play3">Start</button>
+    <button id="Play4">Start</button>
+
+    <script>
+        //adsr 1
+        function playNote1(someContext, frequency, dur)
+        {
+            const osc1 = new OscillatorNode(someContext);
+            const osc2 = new OscillatorNode(someContext);
+            const osc3 = new OscillatorNode(someContext);
+            const gain = new GainNode(someContext);
+        
+            
+            osc1.frequency.value = frequency;
+            osc2.frequency.value = frequency*2.01;
+            osc3.frequency.value = frequency*2.01
+            osc1.type = "triangle"
+            osc2.type = "triangle"
+            osc3.type = "triangle"
+            gain.gain.value = 0;
+
+            osc1.connect(gain).connect(someContext.destination);
+            osc2.connect(gain).connect(someContext.destination);
+            osc3.connect(gain).connect(someContext.destination);
+
+            let now = someContext.currentTime;
+
+            gain.gain.linearRampToValueAtTime(0.30, now + (dur*0.01)); //attack
+            gain.gain.linearRampToValueAtTime(0.10, now + (dur*0.01) + (dur*0.08)) //decay
+            gain.gain.linearRampToValueAtTime(0.30, now + (dur*0.01) + (dur*0.08) + (dur*0.9))
+            gain.gain.linearRampToValueAtTime(0, now + dur); //release
+
+            osc1.start();
+            osc1.stop(now + dur);
+
+            osc2.start();
+            osc2.stop(now + dur);
+
+            osc3.start();
+            osc3.stop(now + dur);
+
+        }
+
+
+        //adsr 2
+        function playNote2(someContext, frequency2, dur2)
+        {
+            const osc4 = new OscillatorNode(someContext);
+            const osc5 = new OscillatorNode(someContext);
+            const osc6 = new OscillatorNode(someContext);
+            const gain2 = new GainNode(someContext);
+
+            osc4.frequency.value = frequency2;
+            osc5.frequency.value = frequency2*2.01;
+            osc5.frequency.value = frequency2*1.01;
+
+            osc4.type = "sine"
+            osc5.type = "sine"
+            osc6.type = "sine"
+            gain2.gain.value = 0
+
+            osc4.connect(gain2).connect(someContext.destination);
+            osc5.connect(gain2).connect(someContext.destination);
+            osc6.connect(gain2).connect(someContext.destination);
+
+            let now = someContext.currentTime;
+            gain2.gain.linearRampToValueAtTime(0.30, now + (dur2*0.01)); //attack
+            gain2.gain.linearRampToValueAtTime(0.10, now + (dur2*0.01) + (dur2*0.08)) //decay
+            gain2.gain.linearRampToValueAtTime(0.30, now + (dur2*0.01) + (dur2*0.08) + (dur2*0.9))
+            gain2.gain.linearRampToValueAtTime(0, now + dur2); //release
+
+            osc4.start()
+            osc4.stop(now + dur2);
+
+            osc5.start()
+            osc5.stop(now+ dur2);
+
+            osc6.start()
+            osc6.stop(now+ dur2);
+        }
+
+        //adsr3
+        function playNote3(someContext, frequency3, dur3)
+        {
+            const osc7 = new OscillatorNode(someContext);
+            const osc8 = new OscillatorNode(someContext);
+            const osc9 = new OscillatorNode(someContext);
+            const gain3 = new GainNode(someContext);
+
+            osc7.frequency.value = frequency3;
+            osc8.frequency.value = frequency3*3.01;
+            osc8.frequency.value = frequency3*2.01;
+
+            osc7.type = "square"
+            osc8.type = "square"
+            osc9.type = "square"
+            gain3.gain.value = 0
+
+            osc7.connect(gain3).connect(someContext.destination);
+            osc8.connect(gain3).connect(someContext.destination);
+            osc9.connect(gain3).connect(someContext.destination);
+
+            let now = someContext.currentTime;
+            gain3.gain.linearRampToValueAtTime(0.30, now + (dur3*0.01)); //attack
+            gain3.gain.linearRampToValueAtTime(0.10, now + (dur3*0.01) + (dur3*0.08)) //decay
+            gain3.gain.linearRampToValueAtTime(0.30, now + (dur3*0.01) + (dur3*0.08) + (dur3*0.9))
+            gain3.gain.linearRampToValueAtTime(0, now + dur3); //release
+
+            osc7.start()
+            osc7.stop(now + dur3);
+
+            osc8.start()
+            osc8.stop(now+ dur3);
+
+            osc9.start()
+            osc9.stop(now+ dur3);
+        }
+        //adsr 4
+        function playNote4(someContext, frequency4, dur4)
+        {
+            const osc10 = new OscillatorNode(someContext);
+            const osc11 = new OscillatorNode(someContext);
+            const osc12 = new OscillatorNode(someContext);
+            const gain4 = new GainNode(someContext);
+
+            osc10.frequency.value = frequency4;
+            osc11.frequency.value = frequency4*4.01;
+            osc12.frequency.value = frequency4*2.01;
+
+            osc10.type = "square"
+            osc11.type = "square"
+            osc12.type = "square"
+            gain4.gain.value = 0
+
+            osc10.connect(gain4).connect(someContext.destination);
+            osc11.connect(gain4).connect(someContext.destination);
+            osc12.connect(gain4).connect(someContext.destination);
+
+            let now = someContext.currentTime;
+            gain4.gain.linearRampToValueAtTime(0.30, now + (dur4*0.01)); //attack
+            gain4.gain.linearRampToValueAtTime(0.10, now + (dur4*0.01) + (dur4*0.08)) //decay
+            gain4.gain.linearRampToValueAtTime(0.30, now + (dur4*0.01) + (dur4*0.08) + (dur4*0.9))
+            gain4.gain.linearRampToValueAtTime(0, now + dur4); //release
+
+            osc10.start()
+            osc10.stop(now + dur4);
+
+            osc11.start()
+            osc11.stop(now+ dur4);
+
+            osc12.start()
+            osc12.stop(now+ dur4);
+        }
+
+        const myCtx = new AudioContext();
+        let freq = 220
+        dur = 2
+       
+        document.querySelector("#Play1").onclick = () => playNote1(myCtx, freq, dur);
+        document.querySelector("#Play2").onclick = ()=> playNote2(myCtx, freq, dur);
+        document.querySelector("#Play3").onclick = ()=> playNote3(myCtx, freq, dur);
+        document.querySelector("#Play4").onclick = ()=> playNote4(myCtx, freq, dur);
+
+
+    </script>
+    
+</body>
+
+</html>
