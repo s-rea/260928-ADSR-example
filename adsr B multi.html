@@ -5,10 +5,10 @@
 </head>
 <body>
 
-    <button id="Play1">Start</button>
-    <button id="Play2">Start</button>
-    <button id="Play3">Start</button>
-    <button id="Play4">Start</button>
+    <button id="Play1">play</button>
+    <button id="Play2">play</button>
+    <button id="Play3">play</button>
+    <button id="Play4">play</button>
 
     <script>
         //adsr 1
@@ -22,11 +22,11 @@
             
             osc1.frequency.value = frequency;
             osc2.frequency.value = frequency*2.01;
-            osc3.frequency.value = frequency*2.01
+            osc3.frequency.value = frequency*3.01
             osc1.type = "triangle"
             osc2.type = "triangle"
             osc3.type = "triangle"
-            gain.gain.value = 0;
+            gain.gain.value = 0.001;
 
             osc1.connect(gain).connect(someContext.destination);
             osc2.connect(gain).connect(someContext.destination);
@@ -34,10 +34,10 @@
 
             let now = someContext.currentTime;
 
-            gain.gain.linearRampToValueAtTime(0.30, now + (dur*0.01)); //attack
-            gain.gain.linearRampToValueAtTime(0.10, now + (dur*0.01) + (dur*0.08)) //decay
-            gain.gain.linearRampToValueAtTime(0.30, now + (dur*0.01) + (dur*0.08) + (dur*0.9))
-            gain.gain.linearRampToValueAtTime(0, now + dur); //release
+            gain.gain.exponentialRampToValueAtTime(0.30, now + (dur*0.01)); //attack
+            gain.gain.exponentialRampToValueAtTime(0.10, now + (dur*0.01) + (dur*0.08)) //decay
+            gain.gain.exponentialRampToValueAtTime(0.30, now + (dur*0.01) + (dur*0.08) + (dur*0.9))
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur); //release
 
             osc1.start();
             osc1.stop(now + dur);
@@ -61,12 +61,12 @@
 
             osc4.frequency.value = frequency2;
             osc5.frequency.value = frequency2*2.01;
-            osc5.frequency.value = frequency2*1.01;
+            osc6.frequency.value = frequency2*3.01;
 
             osc4.type = "sine"
             osc5.type = "sine"
             osc6.type = "sine"
-            gain2.gain.value = 0
+            gain2.gain.value = 0.001
 
             osc4.connect(gain2).connect(someContext.destination);
             osc5.connect(gain2).connect(someContext.destination);
@@ -76,7 +76,7 @@
             gain2.gain.linearRampToValueAtTime(0.30, now + (dur2*0.01)); //attack
             gain2.gain.linearRampToValueAtTime(0.10, now + (dur2*0.01) + (dur2*0.08)) //decay
             gain2.gain.linearRampToValueAtTime(0.30, now + (dur2*0.01) + (dur2*0.08) + (dur2*0.9))
-            gain2.gain.linearRampToValueAtTime(0, now + dur2); //release
+            gain2.gain.linearRampToValueAtTime(0.001, now + dur2); //release
 
             osc4.start()
             osc4.stop(now + dur2);
